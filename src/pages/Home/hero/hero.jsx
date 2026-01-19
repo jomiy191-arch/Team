@@ -1,66 +1,136 @@
-import React from 'react'
+import React, { useState } from 'react'
 import backraund from './img/backraund.png'
 import moc from './img/moc.png'
+import image from './img/image.png'
+import img from './img/img.png'
+import imgs from './img/imgs.png'
 
 function Hero() {
+    const [email, setEmail] = useState('')
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        // Botga yuborish uchun API call yoki console.log
+        console.log("Send to bot:", email)
+        alert(`Your email "${email}" sent to bot!`)
+        setEmail('')
+    }
+
     return (
-        <>
-            {/* Hero section */}
+        <section className="w-full overflow-hidden">
+
+            {/* Hero Section */}
             <div
-                className="h-screen bg-cover bg-center"
+                className="h-screen bg-cover bg-center relative"
                 style={{ backgroundImage: `url(${backraund})` }}
             >
-                <div className="flex flex-col items-start justify-center h-full p-6 sm:p-10 lg:p-20 max-w-full lg:max-w-2xl">
-
-                    {/* H1 */}
+                <div className="flex flex-col items-start justify-center h-full p-6 sm:p-10 lg:p-20 max-w-full lg:max-w-2xl bg-black/30">
                     <h1 className="text-[#F5F5F5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[50px] leading-snug sm:leading-normal lg:leading-[64px] mb-4 tracking-[0%]">
                         Instant collaboration for remote teams
                     </h1>
-
-                    {/* Paragraph */}
                     <p className="text-[#F5F5F5] font-normal font-['Lexend_Deca'] text-sm sm:text-base lg:text-[18px] leading-[22px] sm:leading-6 lg:leading-[27px] mb-6 tracking-[0%]">
                         All-in-one place for your remote team to chat, collaborate and track project progress.
                     </p>
 
-                    {/* Input + Button */}
-                    <div className="flex flex-col sm:flex-row gap-3 w-full">
+                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 w-full">
                         <input
                             type="text"
-                            placeholder="Email"
-                            className="flex-1 p-3 rounded-md border border-gray-300 focus:outline-none"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="flex-1 p-3 rounded-md border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
-                        <button className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-md hover:bg-blue-700 transition-colors duration-300">
+                        <button
+                            type="submit"
+                            className="bg-blue-600 text-white font-semibold px-6 py-3 rounded-md hover:bg-blue-700 transition-colors duration-300"
+                        >
                             Get Early Access
                         </button>
-                    </div>
+                    </form>
                 </div>
             </div>
 
-            {/* Article section */}
+            {/* Article Section 1 */}
             <article className="bg-white p-6 sm:p-10 lg:p-20">
                 <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
-
-                    {/* Matn */}
                     <div className="flex-1">
-                        <h2 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-xl sm:text-2xl md:text-3xl lg:text-[50px] leading-snug sm:leading-normal md:leading-[50px] lg:leading-[64px] tracking-[0%] mb-4">
+                        <h2 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] tracking-[0%] mb-4">
                             Chats for your distributed teams
                         </h2>
-                        <p className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-base sm:text-lg md:text-xl lg:text-[50px] leading-relaxed sm:leading-7 md:leading-[50px] lg:leading-[64px] tracking-[0%] mb-4">
+                        <p className="text-[#232340E5] font-normal font-['Lexend_Deca'] text-base sm:text-lg lg:text-[20px] leading-relaxed sm:leading-7 lg:leading-[28px] tracking-[0%] mb-4">
                             Team combines the immediacy of real-time chat with an email threading model. With Team, you can catch up on important conversations while ignoring irrelevant ones.
                         </p>
                         <a href="#" className="text-blue-600 font-semibold inline-block hover:underline transition-colors duration-300">
                             Learn more
                         </a>
                     </div>
-
-                    {/* Rasm */}
                     <div className="flex-1">
                         <img src={moc} alt="Mockup" className="w-full max-w-md" />
                     </div>
-
                 </div>
             </article>
-        </>
+
+            {/* Main Section 1 */}
+            <main className="bg-gray-50 p-6 sm:p-10 lg:p-20">
+                <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
+                    <div className="flex-1">
+                        <img src={image} alt="Illustration" className="w-full max-w-md" />
+                    </div>
+                    <div className="flex-1">
+                        <h3 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] mb-4 tracking-[0%]">
+                            Chats for your distributed teams
+                        </h3>
+                        <p className="text-[#232340E5] font-normal font-['Lexend_Deca'] text-base sm:text-lg lg:text-[20px] leading-relaxed sm:leading-7 lg:leading-[28px] tracking-[0%] mb-4">
+                            Team combines the immediacy of real-time chat with an email threading model. With Team, you can catch up on important conversations while ignoring irrelevant ones.
+                        </p>
+                        <a href="#" className="text-blue-600 font-semibold inline-block hover:underline transition-colors duration-300">
+                            Learn more
+                        </a>
+                    </div>
+                </div>
+            </main>
+
+            {/* Article Section 2 */}
+            <article className="bg-white p-6 sm:p-10 lg:p-20">
+                <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
+                    <div className="flex-1">
+                        <h2 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] tracking-[0%] mb-4">
+                            Choose how you want to work
+                        </h2>
+                        <p className="text-[#232340E5] font-normal font-['Lexend_Deca'] text-base sm:text-lg lg:text-[20px] leading-relaxed sm:leading-7 lg:leading-[28px] tracking-[0%] mb-4">
+                            In Team, you’ve got all the flexibility to work when, where and how it’s best for you. You can easily chat, send audio and video clips, or hop on a huddle to talk things out live.
+                        </p>
+                        <a href="#" className="text-blue-600 font-semibold inline-block hover:underline transition-colors duration-300">
+                            Learn more
+                        </a>
+                    </div>
+                    <div className="flex-1">
+                        <img src={img} alt="Mockup" className="w-full max-w-md" />
+                    </div>
+                </div>
+            </article>
+
+            {/* Main Section 2 */}
+            <main className="bg-gray-50 p-6 sm:p-10 lg:p-20">
+                <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
+                    <div className="flex-1">
+                        <img src={imgs} alt="Illustration" className="w-full max-w-md" />
+                    </div>
+                    <div className="flex-1">
+                        <h3 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] mb-4 tracking-[0%]">
+                            Move faster with your Team tools
+                        </h3>
+                        <p className="text-[#232340E5] font-normal font-['Lexend_Deca'] text-base sm:text-lg lg:text-[20px] leading-relaxed sm:leading-7 lg:leading-[28px] tracking-[0%] mb-4">
+                            With your other work apps connected to Team, you can work faster by switching tabs less. And with powerful tools like Workflow Builder, you can automate away routine tasks.
+                        </p>
+                        <a href="#" className="text-blue-600 font-semibold inline-block hover:underline transition-colors duration-300">
+                            Learn more
+                        </a>
+                    </div>
+                </div>
+            </main>
+
+        </section>
     )
 }
 
