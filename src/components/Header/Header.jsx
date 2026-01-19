@@ -1,6 +1,8 @@
+// Header.jsx
 import React, { useState } from 'react'
 import Logo from './Images/Logo.svg'
 import { HiMenu, HiX } from 'react-icons/hi'
+import { Link } from 'react-router-dom'
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -16,14 +18,14 @@ const Header = () => {
           {/* Desktop nav */}
           <nav className="hidden md:flex">
             <ul className="flex items-center gap-8 text-blue-500 font-medium">
-              <li><a href="#" className="hover:text-blue-600 transition">Product</a></li>
-              <li><a href="#" className="hover:text-blue-600 transition">Blog</a></li>
-              <li><a href="#" className="hover:text-blue-600 transition">Support</a></li>
-              <li><a href="#" className="hover:text-blue-600 transition">Log In</a></li>
+              <li><Link to="/" className="hover:text-blue-600 transition">Product</Link></li>
+              <li><Link to="/blog" className="hover:text-blue-600 transition">Blog</Link></li>
+              <li><Link to="/template" className="hover:text-blue-600 transition">Support</Link></li>
+              <li><Link to="/" className="hover:text-blue-600 transition">Log In</Link></li>
               <li>
-                <a href="#" className="bg-[#5468E7]/80 text-white px-5 py-2 rounded-lg hover:bg-[#5468E7] transition">
+                <Link to="/access" className="bg-[#5468E7]/80 text-white px-5 py-2 rounded-lg hover:bg-[#5468E7] transition">
                   Access
-                </a>
+                </Link>
               </li>
             </ul>
           </nav>
@@ -41,14 +43,14 @@ const Header = () => {
       {menuOpen && (
         <nav className="md:hidden bg-white/90 backdrop-blur-md border-t border-gray-200">
           <ul className="flex flex-col gap-4 p-6 text-gray-700 font-medium">
-            <li><a href="#" className="hover:text-blue-600 transition">Product</a></li>
-            <li><a href="#" className="hover:text-blue-600 transition">Blog</a></li>
-            <li><a href="#" className="hover:text-blue-600 transition">Support</a></li>
-            <li><a href="#" className="hover:text-blue-600 transition">Log In</a></li>
+            <li><Link to="/" className="hover:text-blue-600 transition">Product</Link></li>
+            <li><Link to="/blog" className="hover:text-blue-600 transition">Blog</Link></li>
+            <li><Link to="/template" className="hover:text-blue-600 transition">Support</Link></li>
+            <li><Link to="/login" className="hover:text-blue-600 transition">Log In</Link></li>
             <li>
-              <a href="#" className="bg-[#5468E7]/80 text-white px-5 py-2 rounded-lg hover:bg-[#5468E7] transition block text-center">
+              <Link to="/access" className="bg-[#5468E7]/80 text-white px-5 py-2 rounded-lg hover:bg-[#5468E7] transition block text-center">
                 Access
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>
