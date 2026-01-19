@@ -1,15 +1,21 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import backraund from './img/backraund.png'
 import moc from './img/moc.png'
 import image from './img/image.png'
 import img from './img/img.png'
 import imgs from './img/imgs.png'
+import AOS from 'aos'
+import 'aos/dist/aos.css'
 
 function Hero() {
     const [email, setEmail] = useState('')
 
     const BOT_TOKEN = "8559717239:AAFi8a_mqmJMbKqNp70XyQ2_AEdI9jQfRJ8"
     const CHAT_ID = "7726006989"
+
+    useEffect(() => {
+        AOS.init({ duration: 800, once: true }) // Animatsiya duration 800ms, faqat bir marta
+    }, [])
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -42,7 +48,10 @@ function Hero() {
                 className="h-screen bg-cover bg-center relative"
                 style={{ backgroundImage: `url(${backraund})` }}
             >
-                <div className="flex flex-col items-start justify-center h-full p-6 sm:p-10 lg:p-20 max-w-full lg:max-w-2xl bg-black/30">
+                <div
+                    className="flex flex-col items-start justify-center h-full p-6 sm:p-10 lg:p-20 max-w-full lg:max-w-2xl bg-black/30"
+                    data-aos="fade-up"
+                >
                     <h1 className="text-[#F5F5F5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[50px] leading-snug sm:leading-normal lg:leading-[64px] mb-4 tracking-[0%]">
                         Instant collaboration for remote teams
                     </h1>
@@ -50,7 +59,7 @@ function Hero() {
                         All-in-one place for your remote team to chat, collaborate and track project progress.
                     </p>
 
-                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 w-full">
+                    <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 w-full" data-aos="fade-up" data-aos-delay="200">
                         <input
                             type="text"
                             placeholder="Enter your email"
@@ -69,9 +78,9 @@ function Hero() {
             </div>
 
             {/* Article Section 1 */}
-            <article className="bg-white p-6 sm:p-10 lg:p-20">
+            <article className="bg-white p-6 sm:p-10 lg:p-20" data-aos="fade-right">
                 <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="fade-up" data-aos-delay="100">
                         <h2 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] tracking-[0%] mb-4">
                             Chats for your distributed teams
                         </h2>
@@ -82,7 +91,7 @@ function Hero() {
                             Learn more
                         </a>
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="zoom-in" data-aos-delay="200">
                         <img src={moc} alt="Mockup" className="w-full max-w-md" />
                     </div>
                 </div>
@@ -91,10 +100,10 @@ function Hero() {
             {/* Main Section 1 */}
             <main className="bg-gray-50 p-6 sm:p-10 lg:p-20">
                 <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="fade-right">
                         <img src={image} alt="Illustration" className="w-full max-w-md" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="fade-left" data-aos-delay="150">
                         <h3 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] mb-4 tracking-[0%]">
                             Chats for your distributed teams
                         </h3>
@@ -109,9 +118,9 @@ function Hero() {
             </main>
 
             {/* Article Section 2 */}
-            <article className="bg-white p-6 sm:p-10 lg:p-20">
+            <article className="bg-white p-6 sm:p-10 lg:p-20" data-aos="fade-left">
                 <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="fade-up">
                         <h2 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] tracking-[0%] mb-4">
                             Choose how you want to work
                         </h2>
@@ -122,7 +131,7 @@ function Hero() {
                             Learn more
                         </a>
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="zoom-in" data-aos-delay="150">
                         <img src={img} alt="Mockup" className="w-full max-w-md" />
                     </div>
                 </div>
@@ -131,10 +140,10 @@ function Hero() {
             {/* Main Section 2 */}
             <main className="bg-gray-50 p-6 sm:p-10 lg:p-20">
                 <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="fade-right">
                         <img src={imgs} alt="Illustration" className="w-full max-w-md" />
                     </div>
-                    <div className="flex-1">
+                    <div className="flex-1" data-aos="fade-left" data-aos-delay="150">
                         <h3 className="text-[#232340E5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[36px] leading-snug sm:leading-normal lg:leading-[48px] mb-4 tracking-[0%]">
                             Move faster with your Team tools
                         </h3>
