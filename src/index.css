@@ -1,1 +1,9 @@
 @import "tailwindcss";
+.container{
+    @apply max-w-7xl mx-auto px-6;
+    @apply py-8;
+    @apply bg-gray-100;
+    @apply rounded-lg;
+    @apply shadow-md;
+    @apply overflow-hidden;
+}
