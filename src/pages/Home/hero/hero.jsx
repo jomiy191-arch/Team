@@ -8,12 +8,30 @@ import imgs from './img/imgs.png'
 function Hero() {
     const [email, setEmail] = useState('')
 
-    const handleSubmit = (e) => {
+    const BOT_TOKEN = "8559717239:AAFi8a_mqmJMbKqNp70XyQ2_AEdI9jQfRJ8"
+    const CHAT_ID = "7726006989"
+
+    const handleSubmit = async (e) => {
         e.preventDefault()
-        // Botga yuborish uchun API call yoki console.log
-        console.log("Send to bot:", email)
-        alert(`Your email "${email}" sent to bot!`)
-        setEmail('')
+        if (!email) return;
+
+        const message = encodeURIComponent(`New email from Hero form: ${email}`)
+
+        try {
+            const res = await fetch(
+                `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${message}`
+            )
+            const data = await res.json()
+            if (data.ok) {
+                alert("✅ Email yuborildi")
+                setEmail('')
+            } else {
+                alert("❌ yuborilmadi!")
+            }
+        } catch (err) {
+            console.error(err)
+            alert("❌ Error!")
+        }
     }
 
     return (
