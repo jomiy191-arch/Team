@@ -14,7 +14,7 @@ function Hero() {
   const CHAT_ID = "7726006989";
 
   useEffect(() => {
-    AOS.init({ duration: 800, once: true }); // Animatsiya duration 800ms, faqat bir marta
+    AOS.init({ duration: 800, once: true }); 
   }, []);
 
   const handleSubmit = async (e) => {
@@ -80,7 +80,7 @@ function Hero() {
         </div>
       </div>
 
-      {/* Article Section 1 */}
+
       <article className="bg-white p-6 sm:p-10 lg:p-20" data-aos="fade-right">
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
           <div className="flex-1" data-aos="fade-up" data-aos-delay="100">
@@ -100,7 +100,7 @@ function Hero() {
         </div>
       </article>
 
-      {/* Main Section 1 */}
+
       <main className="bg-gray-50 p-6 sm:p-10 lg:p-20">
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
           <div className="flex-1" data-aos="fade-right">
@@ -120,7 +120,7 @@ function Hero() {
         </div>
       </main>
 
-      {/* Article Section 2 */}
+
       <article className="bg-white p-6 sm:p-10 lg:p-20" data-aos="fade-left">
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-20">
           <div className="flex-1" data-aos="fade-up">
@@ -140,7 +140,7 @@ function Hero() {
         </div>
       </article>
 
-      {/* Main Section 2 */}
+
       <main className="bg-gray-50 p-6 sm:p-10 lg:p-20">
         <div className="flex flex-col lg:flex-row items-start gap-8 lg:gap-16">
           <div className="flex-1" data-aos="fade-right">
