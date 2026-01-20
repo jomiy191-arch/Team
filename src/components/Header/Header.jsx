@@ -1,4 +1,4 @@
-// Header.jsx
+
 import React, { useState } from 'react'
 import Logo from './Images/Logo.svg'
 import { HiMenu, HiX } from 'react-icons/hi'
@@ -15,7 +15,7 @@ const Header = () => {
             <img src={Logo} alt="Logo" className="h-8 w-auto" />
           </div>
 
-          {/* Desktop nav */}
+
           <nav className="hidden md:flex">
             <ul className="flex items-center gap-8 text-blue-500 font-medium">
               <li><Link to="/" className="hover:text-blue-600 transition">Product</Link></li>
@@ -30,7 +30,7 @@ const Header = () => {
             </ul>
           </nav>
 
-          {/* Mobile menu button */}
+
           <div className="md:hidden">
             <button onClick={() => setMenuOpen(!menuOpen)} className="text-gray-700 focus:outline-none">
               {menuOpen ? <HiX size={24} /> : <HiMenu size={24} />}
@@ -39,7 +39,7 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Mobile menu */}
+
       {menuOpen && (
         <nav className="md:hidden bg-white/90 backdrop-blur-md border-t border-gray-200">
           <ul className="flex flex-col gap-4 p-6 text-gray-700 font-medium">

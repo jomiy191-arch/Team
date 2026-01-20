@@ -47,7 +47,7 @@ function Hero() {
         style={{ backgroundImage: `url(${backraund})` }}
       >
         <div
-          className="flex flex-col items-start justify-center h-full p-6 sm:p-10 lg:p-20 max-w-full lg:max-w-2xl bg-black/30"
+          className="flex flex-col items-start justify-center h-full p-6 sm:p-10 lg:p-20 max-w-full lg:max-w-2xl bg-black/3"
           data-aos="fade-up"
         >
           <h1 className="text-[#F5F5F5] font-bold font-['Lexend_Deca'] text-2xl sm:text-3xl lg:text-[50px] leading-snug sm:leading-normal lg:leading-[64px] mb-4 tracking-[0%]">
