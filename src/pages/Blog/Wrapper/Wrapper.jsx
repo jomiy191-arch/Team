@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import AOS from 'aos';
+import 'aos/dist/aos.css';
 import imgWrap1 from "./image/Rectangle.png";
 import imgWrap2 from "./image/Rectangle (1).png";
 import imgWrap3 from "./image/Rectangle (2).png";
