@@ -224,7 +224,7 @@ useEffect(() => {
         </div>
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {Object.entries(isFirstPage ? cards : cards2).map(([key, value]) => (
-            <li key={key} className="flex flex-col group cursor-pointer">
+            <li data-aos="fade-up" data-aos-delay={index * 100} key={key} className="flex flex-col group cursor-pointer " >
               <div className="overflow-hidden rounded-xl mb-4 h-60">
                 <img
                   src={value.img}
