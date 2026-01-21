@@ -209,7 +209,10 @@ useEffect(() => {
   AOS.refresh();
 },[isFirstPage]);
 
-
+const handlePageChange = (status) => {
+    setIsFirstPage(status);
+    window.scrollTo({ top: 0, behavior: 'smooth' }); 
+  };
 
 
   return (
@@ -223,7 +226,7 @@ useEffect(() => {
           </p>
         </div>
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {Object.entries(isFirstPage ? cards : cards2).map(([key, value]) => (
+          {Object.entries(isFirstPage ? cards : cards2).map(([key, value],index) => (
             <li data-aos="fade-up" data-aos-delay={index * 100} key={key} className="flex flex-col group cursor-pointer " >
               <div className="overflow-hidden rounded-xl mb-4 h-60">
                 <img
@@ -264,7 +267,7 @@ useEffect(() => {
           {/* Agar 2-betda bo'lsak, "Prev" chiqadi */}
           {!isFirstPage && (
             <button
-              onClick={() => setIsFirstPage(true)}
+              onClick={() => handlePageChange(true)}
               className="px-8 py-3 border-2 border-gray-400 text-gray-600 font-bold rounded-lg hover:bg-gray-100 transition-colors"
             >
               Prev
@@ -274,7 +277,7 @@ useEffect(() => {
           {/* Agar 1-betda bo'lsak, "Next" chiqadi */}
           {isFirstPage && (
             <button
-              onClick={() => setIsFirstPage(false)}
+              onClick={() => handlePageChange(false)}
               className="px-8 py-3 border-2 border-[#5468E7] text-[#5468E7] font-bold rounded-lg hover:bg-[#5468E7] hover:text-white transition-colors"
             >
               Next
