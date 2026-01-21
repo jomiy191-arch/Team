@@ -196,6 +196,22 @@ const Wrapper = () => {
     setCards2(datacards2);
   }, []);
 
+
+  useEffect(() => {
+  AOS.init({
+    duration: 800, 
+    once: false,  
+  });
+}, []);
+
+
+useEffect(() => {
+  AOS.refresh();
+},[isFirstPage]);
+
+
+
+
   return (
     <section className="bg-white py-16 px-4">
       <div className="max-w-7xl mx-auto container">
