@@ -17,7 +17,7 @@ const Header = () => {
 
 
           <nav className="hidden md:flex">
-            <ul className="flex items-center gap-8 text-blue-500 font-medium">
+            <ul className="flex items-center gap-8 text-white font-medium">
               <li><Link to="/" className="hover:text-blue-600 transition">Product</Link></li>
               <li><Link to="/blog" className="hover:text-blue-600 transition">Blog</Link></li>
               <li><Link to="/template" className="hover:text-blue-600 transition">Support</Link></li>
