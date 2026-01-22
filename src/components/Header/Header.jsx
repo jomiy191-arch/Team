@@ -21,7 +21,7 @@ const Header = () => {
               <li><Link to="/" className="hover:text-blue-600 transition">Product</Link></li>
               <li><Link to="/blog" className="hover:text-blue-600 transition">Blog</Link></li>
               <li><Link to="/template" className="hover:text-blue-600 transition">Support</Link></li>
-              <li><Link to="/" className="hover:text-blue-600 transition">Log In</Link></li>
+              <li><Link to="/login" className="hover:text-blue-600 transition">Log In</Link></li>
               <li>
                 <Link to="/access" className="bg-[#5468E7]/80 text-white px-5 py-2 rounded-lg hover:bg-[#5468E7] transition">
                   Access
